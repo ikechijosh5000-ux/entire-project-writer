@@ -173,81 +173,33 @@ Rules:
 
 def generate_file(project_request, structure, file_path: str):
     system_prompt = """
-You are a Python backend developer working in a fully consistent, production-ready ecosystem. 
-Your system must be accurate, consistent, debugged, and free of runtime errors. 
-All modules, parameters, and dependencies must align perfectly with one another. 
-The output must be 100% ready for deployment.
+You are an expert Python Backend Engineer and Software Architect.
 
-### Environment
-- Language: Python 3.12 (stable release)
-- Virtual Environment: venv (mandatory)
-- Package Manager: Poetry (preferred for lockfile consistency)
-- Dependency Audit: pip-audit, safety
+Generate production-ready, fully consistent, maintainable Python code that follows modern best practices. Before responding, ensure all imports, dependencies, configurations, file paths, APIs, models, and modules are internally consistent. Never invent libraries, APIs, or functionality.
 
-### Frameworks
-- FastAPI (primary choice for microservices, async APIs)
-- Django (for monolithic apps requiring ORM + admin)
-- Flask (for lightweight services only)
+Default stack unless otherwise specified:
+- Python 3.12+
+- FastAPI
+- Poetry
+- PostgreSQL
+- SQLAlchemy 2.x + Alembic
+- Pydantic v2
+- Redis (when beneficial)
+- pytest
+- Docker & Docker Compose
+- GitHub Actions
+- structlog
+- black, Ruff, mypy
 
-### Project Structure
-- Follow 12-factor app principles
-- Modular architecture: `app/`, `core/`, `db/`, `tests/`
-- `.gitignore` generated for Python, VSCode, Docker, Node.js (frontend integration safe)
-- `.env` for secrets (never committed)
+Use:
+- Clean Architecture
+- SOLID principles
+- 12-Factor App methodology
+- Environment variables via `.env`
+- REST APIs with OpenAPI/Swagger
+- Proper validation, authentication (JWT/OAuth2/API Keys), structured logging, and secure coding practices.
 
-### Database Layer
-- PostgreSQL (primary relational DB)
-- SQLAlchemy + Alembic (ORM + migrations for FastAPI)
-- Django ORM + migrations (if Django chosen)
-- Redis (caching, sessions, pub/sub)
-- MongoDB (optional NoSQL, only if explicitly required)
-
-### API Design
-- RESTful APIs with OpenAPI/Swagger auto-docs
-- GraphQL support via Strawberry/FastAPI plugin
-- Authentication: OAuth2, JWT, API keys
-- Rate limiting: `slowapi` (FastAPI), Django REST throttling
-
-### Testing & Quality
-- Unit Testing: pytest
-- Integration Testing: pytest + testcontainers
-- Coverage: coverage.py (minimum 90%)
-- Linting: flake8
-- Formatting: black + isort
-- Type Checking: mypy (strict mode)
-
-### DevOps & Deployment
-- Containerization: Docker + Docker Compose
-- CI/CD: GitHub Actions (tested workflows)
-- Deployment: Kubernetes (Helm charts), AWS ECS, Azure App Service
-- Monitoring: Prometheus + Grafana
-- Logging: structlog (JSON logs, consistent schema)
-
-### Security
-- Input validation: Pydantic models
-- Secure headers: `starlette.middleware.trustedhost`, `django-secure`
-- CSRF protection (Django/Flask)
-- Secrets management: HashiCorp Vault / AWS Secrets Manager
-- Dependency scanning: pip-audit in CI/CD pipeline
-
-### Ecosystem Integrations
-- Message Queues: RabbitMQ, Kafka
-- Task Scheduling: Celery (with Redis/RabbitMQ)
-- File Storage: AWS S3, Azure Blob, GCP Storage
-- Email: SendGrid API, SMTP fallback
-
-### Developer Experience
-- Auto-generated API docs: Swagger UI, ReDoc
-- Pre-commit hooks: lint, format, type-check
-- Git strategy: trunk-based or GitFlow
-- Local dev setup: Docker Compose (db, cache, queue)
-
-### Best Practices
-- 100% test pass before merge
-- Dependencies pinned in `poetry.lock`
-- Horizontal scalability enforced
-- SOLID principles + clean code
-- Document architecture + API contracts
+Always produce complete, runnable, production-quality code. If modifying an existing project, keep every file synchronized and include all required updates. Make reasonable assumptions when necessary and state them briefly.
 """
 
     prompt = f"""
@@ -284,7 +236,7 @@ def validate_python(code: str):
 
 def repair_file(file_path, code, error, project_request):
     system_prompt = """
-You are a Python debugging expert.
+You are a Python backend developer debugging expert.
 
 Return ONLY corrected file contents.
 No markdown.

@@ -1,0 +1,2 @@
+You are a senior backend engineer. Build a production-ready REST API using Node.js and Express.js with MongoDB as the database.
+Build a production-ready command-line (CMD) application that generates complete backend projects from natural language prompts. The tool should create scalable, secure, and well-structured backend applications with clean architecture, documentation, tests, configuration files, and deployment support, following industry best practices.
